@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Task App - Mega Offer</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        /* App Container - Mobile First */
+        .app-container {
+            max-width: 420px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px 32px 20px 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 24px 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header h1 i {
+            color: #f7d44a;
+            margin-right: 8px;
+        }
+
+        .header .profile-icon {
+            background: rgba(255, 255, 255, 0.15);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header .profile-icon:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Wallet Card */
+        .wallet-card {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            margin: 16px 16px 0;
+            padding: 20px 18px;
+            border-radius: 24px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(15, 52, 96, 0.4);
+        }
+
+        .wallet-info h3 {
+            font-size: 13px;
+            font-weight: 400;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        .wallet-info .balance {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .wallet-info .balance i {
+            color: #f7d44a;
+            font-size: 22px;
+            margin-right: 6px;
+        }
+
+        .wallet-action {
+            background: #f7d44a;
+            color: #1a1a2e;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: default;
+            box-shadow: 0 4px 12px rgba(247, 212, 74, 0.3);
+        }
+
+        .wallet-action i {
+            font-size: 14px;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 20px 16px;
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-title h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .section-title a {
+            color: #0f3460;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Mega Offer Card - DIRECT LINK */
+        .mega-offer-card {
+            background: linear-gradient(145deg, #ff6b35, #f7931e);
+            border-radius: 24px;
+            padding: 20px 18px;
+            color: white;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s;
+            box-shadow: 0 8px 28px rgba(247, 147, 30, 0.35);
+            text-decoration: none;
+            display: block;
+        }
+
+        .mega-offer-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 12px 36px rgba(247, 147, 30, 0.5);
+        }
+
+        .mega-offer-card:active {
+            transform: scale(0.97);
+        }
+
+        .mega-offer-card .badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .mega-offer-card h3 {
+            font-size: 22px;
+            margin: 12px 0 6px;
+            font-weight: 800;
+        }
+
+        .mega-offer-card p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+
+        .mega-offer-card .offer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mega-offer-card .offer-footer .btn-claim {
+            background: white;
+            color: #f7931e;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: 0.2s;
+        }
+
+        .mega-offer-card .offer-footer .btn-claim:hover {
+            transform: scale(1.05);
+            background: #fff8f0;
+        }
+
+        .mega-offer-card .offer-footer i {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Decorative circle */
+        .mega-offer-card::after {
+            content: "🔥";
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            font-size: 60px;
+            opacity: 0.25;
+            transform: rotate(15deg);
+        }
+
+        /* Task List */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            background: #f8faff;
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #eef2f9;
+            transition: 0.2s;
+        }
+
+        .task-item:hover {
+            border-color: #c5d0e6;
+            background: #f5f9ff;
+        }
+
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .task-icon {
+            width: 44px;
+            height: 44px;
+            background: #e6edf8;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #0f3460;
+        }
+
+        .task-details h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .task-details p {
+            font-size: 13px;
+            color: #5a6a7e;
+            margin-top: 2px;
+        }
+
+        .task-reward {
+            background: #eef5e6;
+            color: #2a7a3a;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+
+        .task-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #b0c4de;
+            margin-left: 8px;
+        }
+
+        .task-status.done {
+            background: #2ecc71;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eef2f9;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 8px;
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: #6a7a8e;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 2px;
+        }
+
+        .nav-item.active {
+            color: #0f3460;
+            font-weight: 600;
+        }
+
+        .nav-item.active i {
+            color: #f7931e;
+        }
+
+        .nav-item:hover {
+            background: #f0f4fe;
+        }
+
+        /* Profile Section (hidden by default, shown via JS) */
+        .profile-section {
+            display: none;
+            background: #f8faff;
+            border-radius: 24px;
+            padding: 24px 18px;
+            margin-top: 16px;
+            border: 1px solid #eef2f9;
+        }
+
+        .profile-section.show {
+            display: block;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .profile-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #0f3460, #1a1a2e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #f7d44a;
+        }
+
+        .profile-name h3 {
+            font-size: 20px;
+            color: #1a1a2e;
+        }
+
+        .profile-name p {
+            color: #5a6a7e;
+            font-size: 14px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid #e0e8f2;
+            border-bottom: 1px solid #e0e8f2;
+            margin: 8px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat .num {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .stat .label {
+            font-size: 12px;
+            color: #6a7a8e;
+        }
+
+        .profile-menu {
+            margin-top: 16px;
+        }
+
+        .profile-menu .menu-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eef2f9;
+            display: flex;
+            justify-content: space-between;
+            color: #1a1a2e;
+            font-weight: 500;
+        }
+
+        .profile-menu .menu-item i {
+            color: #0f3460;
+            margin-right: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 420px) {
+            .app-container {
+                border-radius: 20px;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+            .wallet-info .balance {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="app">
+
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-tasks"></i> TaskPro</h1>
+            <div class="profile-icon" id="profileToggle">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+
+        <!-- Wallet Card -->
+        <div class="wallet-card">
+            <div class="wallet-info">
+                <h3><i class="fas fa-wallet"></i> WALLET</h3>
+                <div class="balance">
+                    <i class="fas fa-coins"></i> <span id="walletBalance">₹245.00</span>
+                </div>
+            </div>
+            <div class="wallet-action">
+                <i class="fas fa-plus-circle"></i> Add
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+
+            <!-- MEGA OFFER CARD - DIRECT LINK (tumhara link) -->
+            <a href="https://omg10.com/4/11273620" target="_blank" class="mega-offer-card" id="megaOfferLink">
+                <span class="badge"><i class="fas fa-bolt"></i> LIMITED</span>
+                <h3>🚀 Mega Offer</h3>
+                <p>Unlock exclusive rewards &amp; bonus tasks!</p>
+                <div class="offer-footer">
+                    <span class="btn-claim"><i class="fas fa-gift"></i> Claim Now</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Task List -->
+            <div class="section-title">
+                <h2><i class="fas fa-list-check"></i> Today's Tasks</h2>
+                <a href="#">See All</a>
+            </div>
+
+            <div class="task-list">
+                <div class="task-item">
+                    <div class="task-info">
+                        <div class="task-icon"><i class="fas fa-share-alt"></i></div>
+                        <div class="task-details">
+                            <h4>Share on WhatsApp</h4>
+                            <p>+ ₹10 reward</p>
+                        </div>
+                    </div>
+                    <div class="task-reward">₹10</div>
+                    <div class="task-status"></div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-info">
+                        <div class="task-icon"><i class="fas fa-download"></i></div>
+                        <div class="task-details">
+                            <h4>Install App</h4>
+                            <p>+ ₹25 reward</p>
+                        </div>
+                    </div>
+                    <div class="task-reward">₹25</div>
+                    <div class="task-status done"></div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-info">
+                        <div class="task-icon"><i class="fas fa-star"></i></div>
+                        <div class="task-details">
+                            <h4>Rate 5 Stars</h4>
+                            <p>+ ₹15 reward</p>
+                        </div>
+                    </div>
+                    <div class="task-reward">₹15</div>
+                    <div class="task-status"></div>
+                </div>
+            </div>
+
+            <!-- Profile Section (toggle) -->
+            <div class="profile-section" id="profileSection">
+                <div class="profile-header">
+                    <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                    <div class="profile-name">
+                        <h3>Rahul Sharma</h3>
+                        <p><i class="fas fa-map-pin"></i> India</p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat"><div class="num">18</div><div class="label">Tasks Done</div></div>
+                    <div class="stat"><div class="num">₹245</div><div class="label">Earnings</div></div>
+                    <div class="stat"><div class="num">4.8</div><div class="label">Rating</div></div>
+                </div>
+                <div class="profile-menu">
+                    <div class="menu-item"><span><i class="fas fa-user-edit"></i> Edit Profile</span> <i class="fas fa-chevron-right"></i></div>
+                    <div class="menu-item"><span><i class="fas fa-history"></i> Task History</span> <i class="fas fa-chevron-right"></i></div>
+                    <div class="menu-item"><span><i class="fas fa-cog"></i> Settings</span> <i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="#" class="nav-item active"><i class="fas fa-home"></i> Home</a>
+            <a href="#" class="nav-item"><i class="fas fa-wallet"></i> Wallet</a>
+            <a href="#" class="nav-item" id="navMega"><i class="fas fa-bolt"></i> Mega</a>
+            <a href="#" class="nav-item" id="navProfile"><i class="fas fa-user"></i> Profile</a>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const profileToggle = document.getElementById('profileToggle');
+            const profileSection = document.getElementById('profileSection');
+            const navProfile = document.getElementById('navProfile');
+            const navMega = document.getElementById('navMega');
+            const megaOfferLink = document.getElementById('megaOfferLink');
+
+            // Toggle Profile
+            function toggleProfile() {
+                profileSection.classList.toggle('show');
+                // Scroll to profile if visible
+                if (profileSection.classList.contains('show')) {
+                    setTimeout(() => {
+                        profileSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 100);
+                }
+            }
+
+            profileToggle.addEventListener('click', toggleProfile);
+            navProfile.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleProfile();
+            });
+
+            // Mega Offer Navigation - directly open link
+            navMega.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Open the mega offer link in new tab
+                window.open('https://omg10.com/4/11273620', '_blank');
+            });
+
+            // Optional: Click on Mega Offer card already has href, so it works.
+            // But we also want bottom nav "Mega" to work.
+
+            // Wallet balance update simulation (just for demo)
+            // You can remove this - it's just to show dynamic feel
+            let balance = 245.00;
+            setInterval(() => {
+                // randomly add small amount to simulate task completion
+                if (Math.random() > 0.7) {
+                    balance += 0.50;
+                    document.getElementById('walletBalance').innerText = '₹' + balance.toFixed(2);
+                }
+            }, 6000);
+
+            // Mark task status on click (demo)
+            document.querySelectorAll('.task-item').forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    const statusDot = this.querySelector('.task-status');
+                    if (statusDot) {
+                        if (statusDot.classList.contains('done')) {
+                            statusDot.classList.remove('done');
+                        } else {
+                            statusDot.classList.add('done');
+                            // Add small reward
+                            const rewardText = this.querySelector('.task-reward');
+                            if (rewardText) {
+                                let rewardVal = parseFloat(rewardText.innerText.replace('₹', ''));
+                                if (!isNaN(rewardVal)) {
+                                    balance += rewardVal;
+                                    document.getElementById('walletBalance').innerText = '₹' + balance.toFixed(2);
+                                    // Show a quick feedback
+                                    rewardText.style.background = '#c8f0c8';
+                                    setTimeout(() => {
+                                        rewardText.style.background = '#eef5e6';
+                                    }, 500);
+                
